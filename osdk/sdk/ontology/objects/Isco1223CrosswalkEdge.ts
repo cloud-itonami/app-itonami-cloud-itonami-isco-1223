@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GovernorDecision } from './GovernorDecision.js';
-import type { ExperimentRecord } from './ExperimentRecord.js';
+import type { Isco1223ConceptNode } from './Isco1223ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,39 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SafetyProtocol {
+export namespace Isco1223CrosswalkEdge {
   export type PropertyKeys =
-    | 'approvedAt'
-    | 'approvedBy'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isExpired'
-    | 'protocolName'
-    | 'riskAssessment'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly decisions: $SingleLinkAccessor<GovernorDecision>;
-    readonly gatedExperiments: ExperimentRecord.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco1223ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApprovedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly approvedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ApprovedBy'
+     *   display name: 'ConceptNodeId'
      */
-    readonly approvedBy: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,15 +58,15 @@ export namespace SafetyProtocol {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +82,33 @@ export namespace SafetyProtocol {
     /**
      *   property status: active
      *
-     *   display name: 'IsExpired'
+     *   display name: 'MappingRelation'
      */
-    readonly isExpired: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProtocolName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly protocolName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RiskAssessment'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly riskAssessment: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace SafetyProtocol {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SafetyProtocol, SafetyProtocol.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco1223CrosswalkEdge, Isco1223CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SafetyProtocol.Props = keyof SafetyProtocol.Props,
-  > = $Osdk.Instance<SafetyProtocol, OPTIONS, K>;
+    K extends keyof Isco1223CrosswalkEdge.Props = keyof Isco1223CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco1223CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SafetyProtocol.Props = keyof SafetyProtocol.Props,
+    K extends keyof Isco1223CrosswalkEdge.Props = keyof Isco1223CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SafetyProtocol extends $ObjectTypeDefinition {
+export interface Isco1223CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SafetyProtocol';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco1223CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SafetyProtocol.ObjectSet;
-    props: SafetyProtocol.Props;
-    linksType: SafetyProtocol.Links;
-    strictProps: SafetyProtocol.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'SafetyProtocol';
-    description: 'A hazardous-material or safety-critical procedure requiring governor approval before execution.';
-    displayName: 'Safety Protocol';
+    objectSet: Isco1223CrosswalkEdge.ObjectSet;
+    props: Isco1223CrosswalkEdge.Props;
+    linksType: Isco1223CrosswalkEdge.Links;
+    strictProps: Isco1223CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco1223CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-1223 concepts to external registries.';
+    displayName: 'ISCO-1223 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,31 +160,30 @@ export interface SafetyProtocol extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      decisions: $ObjectMetadata.Link<GovernorDecision, false>;
-      gatedExperiments: $ObjectMetadata.Link<ExperimentRecord, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco1223ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApprovedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      approvedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ApprovedBy'
+       *   display name: 'ConceptNodeId'
        */
-      approvedBy: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,15 +193,15 @@ export interface SafetyProtocol extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +217,33 @@ export interface SafetyProtocol extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsExpired'
+       *   display name: 'MappingRelation'
        */
-      isExpired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProtocolName'
+       *   display name: 'OntologyVerificationState'
        */
-      protocolName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiskAssessment'
+       *   display name: 'RepositoryAnchorId'
        */
-      riskAssessment: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface SafetyProtocol extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.SafetyProtocol';
+    rid: 'ri.Isco1223CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SafetyProtocol = {
+export const Isco1223CrosswalkEdge = {
   type: 'object',
-  apiName: 'SafetyProtocol',
+  apiName: 'Isco1223CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SafetyProtocol',
+    rid: 'ri.Isco1223CrosswalkEdge',
   },
-} satisfies SafetyProtocol & { internalDoNotUseMetadata: { rid: string } } as SafetyProtocol;
+} satisfies Isco1223CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco1223CrosswalkEdge;

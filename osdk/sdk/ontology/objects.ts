@@ -1,6 +1,6 @@
-export { ExperimentRecord } from './objects/ExperimentRecord.js';
-export { GovernorDecision } from './objects/GovernorDecision.js';
-export { LabEquipment } from './objects/LabEquipment.js';
-export { ResearchProject } from './objects/ResearchProject.js';
-export { RobotWalkthrough } from './objects/RobotWalkthrough.js';
-export { SafetyProtocol } from './objects/SafetyProtocol.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco1223ConceptNode } from './objects/Isco1223ConceptNode.js';
+export { Isco1223CrosswalkEdge } from './objects/Isco1223CrosswalkEdge.js';
+export { Isco1223Receipt } from './objects/Isco1223Receipt.js';
+export { Isco1223SchemeEntry } from './objects/Isco1223SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
