@@ -1,5 +1,3 @@
-export { approveExperimentEvidence } from './actions/approveExperimentEvidence.js';
-export { escalateGovernorDecision } from './actions/escalateGovernorDecision.js';
-export { expireSafetyProtocol } from './actions/expireSafetyProtocol.js';
-export { flagEquipmentAnomaly } from './actions/flagEquipmentAnomaly.js';
-export { initiateRobotWalkthrough } from './actions/initiateRobotWalkthrough.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
